@@ -25,6 +25,9 @@ const io = new Server(server, {
 io.on("connection", (socket) => {
   console.log("a user connected", socket.id);
   roomHandler(socket); // pass the socket connection to the room handler for room creation and joining
+  socket.on("disconnect", () => {
+    console.log("User Disconnect");
+  });
 });
 
 peerServer.on("connection", (client) => {

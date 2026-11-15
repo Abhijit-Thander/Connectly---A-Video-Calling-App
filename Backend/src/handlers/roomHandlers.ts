@@ -5,7 +5,8 @@ const roomHandler = (socket: Socket) => {
   const createRoom = () => {
     const roomId = uuidv4(); //unique room id in which multiple connection will exchange data.
     socket.join(roomId); // we will join the room with the unique room id.
-    socket.emit("roomCreated", roomId); //emit an event from server to client with the room id.
+    socket.emit("room-created", roomId); //emit an event from server to client with the room id.
+    console.log("room created with the id", roomId);
   };
 
   const joinRoom = () => {

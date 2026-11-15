@@ -1,4 +1,4 @@
-import React, { createContext } from "react";
+import React, { createContext, useContext } from "react";
 import { io } from "socket.io-client";
 
 const wsServer = "http://localhost:5000";
@@ -17,4 +17,15 @@ export const SocketProvider: React.FC<childrenProps> = ({ children }) => {
       {children}
     </SocketContext.Provider>
   );
+};
+
+// Custom useSocket hook with error boundary protection
+export const useSocket = () => {
+  const context = useContext(SocketContext);
+
+  if (context === undefined) {
+    throw new Error("useSocket must be used within a SocketProvider");
+  }
+
+  return context;
 };
