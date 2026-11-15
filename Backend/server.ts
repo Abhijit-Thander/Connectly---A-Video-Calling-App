@@ -3,13 +3,17 @@ import app from "./src/app.ts";
 import { Config } from "./src/config/ServerConfig.ts";
 import { Server } from "socket.io";
 import { ExpressPeerServer } from "peer";
+import roomHandler from "./src/handlers/roomHandlers.ts";
 
 const server = createServer(app);
-const pServer = app.listen(9000);
+// const pServer = app.listen(9000);
 
-const peerServer = ExpressPeerServer(pServer, {
+export const peerServer = ExpressPeerServer(server, {
   path: "/myapp",
+  corsOptions: { origin: Config.FRONTEND_URL },
 });
+
+app.use("/peerjs", peerServer);
 
 const io = new Server(server, {
   cors: {
@@ -19,7 +23,8 @@ const io = new Server(server, {
 });
 
 io.on("connection", (socket) => {
-  console.log("a user connected");
+  console.log("a user connected", socket.id);
+  roomHandler(socket); // pass the socket connection to the room handler for room creation and joining
 });
 
 peerServer.on("connection", (client) => {
