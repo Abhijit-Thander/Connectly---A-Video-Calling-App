@@ -9,12 +9,12 @@ const roomHandler = (socket: Socket) => {
     console.log("room created with the id", roomId);
   };
 
-  const joinRoom = () => {
-    console.log("New room joined");
+  const joinedRoom = () => {
+    console.log("A new user has joined the room");
   };
 
   socket.on("create-room", createRoom);
-  socket.on("join-room", joinRoom);
+  socket.on("joined-room", joinedRoom);
 };
 
 export default roomHandler;

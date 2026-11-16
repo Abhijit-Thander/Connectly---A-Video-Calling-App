@@ -9,7 +9,7 @@ const CreateRoom = () => {
   };
 
   return (
-    <div>
+    <div className="flex flex-col items-center justify-center h-screen">
       <button className="btn btn-accent" onClick={initRoom}>
         Start a New Metting
       </button>
