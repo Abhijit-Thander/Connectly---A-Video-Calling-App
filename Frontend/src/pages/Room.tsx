@@ -4,11 +4,11 @@ import { useSocket } from "../context/SocketContext";
 
 const Room: React.FC = () => {
   const { roomId } = useParams();
-  const { socket } = useSocket();
+  const { socket, user } = useSocket();
 
   useEffect(() => {
-    socket.emit("joined-room", roomId); //when anyone have joined to the room even the host server know that the new people has joined.
-  }, []);
+    if (user) socket.emit("joined-room", { roomId, peerId: user._id }); //when anyone have joined to the room even the host server know that the new people has joined.
+  }, [roomId, user,socket]);
 
   if (!roomId) {
     return <div>Loading room...</div>;

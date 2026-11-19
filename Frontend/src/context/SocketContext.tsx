@@ -1,6 +1,8 @@
-import React, { createContext, useContext, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { io } from "socket.io-client";
+import Peer from "peerjs";
+import { v7 as UUID } from "uuid";
 
 const wsServer = "http://localhost:5000";
 
@@ -15,7 +17,13 @@ type childrenProps = {
 export const SocketProvider: React.FC<childrenProps> = ({ children }) => {
   const navigate = useNavigate();
 
+  const [user, setUser] = useState<Peer>(); //new peer user
+
   useEffect(() => {
+    const userId = UUID();
+    const newPeer = new Peer(userId);
+    setUser(newPeer);
+
     const enterRoom = (roomId: string) => {
       navigate(`/room/${roomId}`);
     };
@@ -30,7 +38,7 @@ export const SocketProvider: React.FC<childrenProps> = ({ children }) => {
   }, []);
 
   return (
-    <SocketContext.Provider value={{ socket }}>
+    <SocketContext.Provider value={{ socket, user }}>
       {children}
     </SocketContext.Provider>
   );
