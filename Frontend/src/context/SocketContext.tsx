@@ -28,12 +28,26 @@ export const SocketProvider: React.FC<childrenProps> = ({ children }) => {
       navigate(`/room/${roomId}`);
     };
 
+    const fetchUsers = ({
+      roomId,
+      participants,
+    }: {
+      roomId: string;
+      participants: string[];
+    }) => {
+      console.log("Users in room:");
+      console.log("Room ID:", roomId);
+      console.log("Participants:", participants);
+    };
+
     //we will transfer the user  to the room page when we collect an event
     socket.on("room-created", enterRoom);
+    socket.on("get-users", fetchUsers);
 
     //cleanup function
     return () => {
       socket.off("room-created", enterRoom);
+      socket.off("get-users", fetchUsers);
     };
   }, []);
 
