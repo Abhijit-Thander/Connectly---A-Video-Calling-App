@@ -1,20 +1,26 @@
 import React, { useEffect } from "react";
 import { useParams } from "react-router";
 import { useSocket } from "../context/SocketContext";
+import UserFeed from "../components/UserFeed";
 
 const Room: React.FC = () => {
   const { roomId } = useParams();
-  const { socket, user } = useSocket();
+  const { socket, user, stream } = useSocket();
 
   useEffect(() => {
     if (user) socket.emit("joined-room", { roomId, peerId: user._id }); //when anyone have joined to the room even the host server know that the new people has joined.
-  }, [roomId, user,socket]);
+  }, [roomId, user, socket]);
 
   if (!roomId) {
     return <div>Loading room...</div>;
   }
 
-  return <div>Room:{roomId} </div>;
+  return (
+    <div>
+      Room:{roomId}
+      <UserFeed stream={stream} />
+    </div>
+  );
 };
 
 export default Room;

@@ -18,11 +18,22 @@ export const SocketProvider: React.FC<childrenProps> = ({ children }) => {
   const navigate = useNavigate();
 
   const [user, setUser] = useState<Peer>(); //new peer user
+  const [stream, setStream] = useState<MediaStream | null>(null); //stream of the user
+
+  const getUserMediaStream = async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: true,
+    });
+    setStream(stream);
+  };
 
   useEffect(() => {
     const userId = UUID();
     const newPeer = new Peer(userId);
     setUser(newPeer);
+
+    getUserMediaStream();
 
     const enterRoom = (roomId: string) => {
       navigate(`/room/${roomId}`);
@@ -52,7 +63,7 @@ export const SocketProvider: React.FC<childrenProps> = ({ children }) => {
   }, []);
 
   return (
-    <SocketContext.Provider value={{ socket, user }}>
+    <SocketContext.Provider value={{ socket, user, stream }}>
       {children}
     </SocketContext.Provider>
   );
