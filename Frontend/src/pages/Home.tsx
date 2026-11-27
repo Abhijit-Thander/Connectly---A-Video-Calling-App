@@ -43,7 +43,7 @@ const Home: React.FC = () => {
   const handleJoin = (e: React.SubmitEvent) => {
     e.preventDefault();
     if (!code) return;
-    navigate(`/room/${code}`); // change to your actual room route
+    navigate(`/meeting/${code}`); // change to your actual room route
   };
 
   return (

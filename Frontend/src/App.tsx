@@ -8,6 +8,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/room/:roomId" element={<Room />} />
+        <Route path="/meeting/:roomId/lobby" element={<Room />} />
       </Routes>
     </>
   );
