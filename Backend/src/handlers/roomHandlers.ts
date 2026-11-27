@@ -24,6 +24,11 @@ const roomHandler = (socket: Socket) => {
       rooms[roomId].push(peerId);
       socket.join(roomId); // we will join the room with the unique room id.
 
+      //wheneven anyone join the room
+      socket.on("ready", () => {
+        socket.to(roomId).emit("user-joined", { peerId });
+      });
+
       //logging purpose
       socket.emit("get-users", {
         roomId,

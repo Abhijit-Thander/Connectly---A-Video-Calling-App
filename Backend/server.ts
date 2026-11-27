@@ -9,7 +9,7 @@ const server = createServer(app);
 // const pServer = app.listen(9000);
 
 export const peerServer = ExpressPeerServer(server, {
-  path: "/myapp",
+  path: "/",
   corsOptions: { origin: Config.FRONTEND_URL },
 });
 
