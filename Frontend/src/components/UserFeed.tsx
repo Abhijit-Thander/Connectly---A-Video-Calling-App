@@ -12,7 +12,7 @@ const UserFeed: React.FC<{ stream: MediaStream }> = ({ stream }) => {
   return (
     <video
       ref={videoRef}
-      style={{ width: "300", height: "280" }}
+      style={{ width: "200", height: "180" }}
       muted={true}
       autoPlay
     />

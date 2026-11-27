@@ -98,7 +98,7 @@ export const SocketProvider: React.FC<childrenProps> = ({ children }) => {
   }, [user, stream]);
 
   return (
-    <SocketContext.Provider value={{ socket, user, stream }}>
+    <SocketContext.Provider value={{ socket, user, stream, peers }}>
       {children}
     </SocketContext.Provider>
   );
