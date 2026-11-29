@@ -19,3 +19,14 @@ export type Devices = {
   speakers: MediaDeviceInfo[];
   cams: MediaDeviceInfo[];
 };
+
+
+export interface TileProps {
+  stream: MediaStream | null | undefined;
+  name: string;
+  isSelf?: boolean;
+  micOff?: boolean; // override for self (instant feedback)
+  camOff?: boolean; // override for self
+  handRaised?: boolean;
+  reaction?: string | null;
+}
