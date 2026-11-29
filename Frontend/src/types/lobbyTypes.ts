@@ -1,0 +1,21 @@
+export interface JoinOptions {
+  name: string;
+  micOn: boolean;
+  camOn: boolean;
+  micId: string;
+  speakerId: string;
+  camId: string;
+}
+
+export interface LobbyProps {
+  meetingCode?: string;
+  participantCount?: number;
+  onJoin?: (opts: JoinOptions) => void;
+  onPresent?: (opts: JoinOptions) => void;
+}
+
+export type Devices = {
+  mics: MediaDeviceInfo[];
+  speakers: MediaDeviceInfo[];
+  cams: MediaDeviceInfo[];
+};

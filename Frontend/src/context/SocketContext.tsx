@@ -50,7 +50,7 @@ export const SocketProvider: React.FC<childrenProps> = ({ children }) => {
     getUserMediaStream();
 
     const enterRoom = (roomId: string) => {
-      navigate(`/room/${roomId}`);
+      navigate(`meeting/${roomId}`);
     };
 
     const fetchUsers = ({

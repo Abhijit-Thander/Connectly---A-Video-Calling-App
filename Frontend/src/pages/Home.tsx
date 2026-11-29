@@ -1,9 +1,15 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
-import { RiShieldCheckLine, RiLinkM, RiGroupLine } from "react-icons/ri";
-import CreateRoom from "../components/CreateRoom";
+import {
+  RiShieldCheckLine,
+  RiLinkM,
+  RiGroupLine,
+  RiVideoAddLine,
+} from "react-icons/ri";
+
 import Navbar from "../components/Navbar";
 import heroImg from "../assets/heroImg.jpg";
+import { useSocket } from "../context/SocketContext";
 
 const features = [
   {
@@ -23,27 +29,68 @@ const features = [
   },
 ];
 
-// Accepts either a raw code ("abc-defg-hij") or a full link ending in the code
-const extractCode = (value: string) => {
-  const trimmed = value.trim();
-  if (!trimmed) return "";
-  try {
-    const url = new URL(trimmed);
-    return url.pathname.split("/").filter(Boolean).pop() ?? "";
-  } catch {
-    return trimmed;
-  }
-};
-
 const Home: React.FC = () => {
+  const { socket } = useSocket();
   const [input, setInput] = useState("");
   const navigate = useNavigate();
-  const code = extractCode(input);
 
-  const handleJoin = (e: React.SubmitEvent) => {
+  const [creating, setCreating] = useState(false);
+  const [createError, setCreateError] = useState("");
+
+  const extractRoomId = (value: string): string => {
+    const trimmed = value.trim();
+
+    if (!trimmed) return "";
+
+    try {
+      const url = new URL(trimmed);
+
+      const segments = url.pathname.split("/").filter(Boolean);
+
+      if (segments[0] !== "meeting") return "";
+
+      return segments[1] ?? "";
+    } catch {
+      // Input is a raw room ID
+      return trimmed;
+    }
+  };
+
+  const handleCreateMeeting = () => {
+    if (!socket || !socket.connected || creating) {
+      setCreateError("Server connection is unavailable.");
+      return;
+    }
+
+    setCreating(true);
+    setCreateError("");
+
+    socket.emit(
+      "create-room",
+      (response: { success: boolean; roomId?: string; message?: string }) => {
+        setCreating(false);
+
+        if (!response.success || !response.roomId) {
+          setCreateError(response.message || "Failed to create meeting.");
+          return;
+        }
+
+        navigate(`/meeting/${response.roomId}/lobby`);
+      },
+    );
+  };
+
+  const handleJoin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!code) return;
-    navigate(`/meeting/${code}`); // change to your actual room route
+
+    const roomId = extractRoomId(input);
+
+    if (!roomId) {
+      setCreateError("Please enter a valid meeting ID or link.");
+      return;
+    }
+
+    navigate(`/meeting/${roomId}/lobby`);
   };
 
   return (
@@ -62,7 +109,19 @@ const Home: React.FC = () => {
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <CreateRoom />
+              {/* <CreateRoom /> */}
+              <button
+                onClick={handleCreateMeeting}
+                disabled={creating}
+                className="flex gap-2 items-center rounded-full px-4 py-2 text-white bg-[#1A73E8] hover:bg-[#1765cc]"
+              >
+                <RiVideoAddLine />
+                <span>{creating ? "Creating meeting..." : "New meeting"}</span>
+              </button>
+
+              {createError && (
+                <p className="text-sm text-red-600">{createError}</p>
+              )}
 
               <form
                 onSubmit={handleJoin}
@@ -78,7 +137,7 @@ const Home: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  disabled={!code}
+                  disabled={!input.trim()}
                   className="rounded-full px-4 py-2.5 font-medium text-[#1A73E8] transition hover:bg-[#1A73E8]/10 focus-visible:outline-2 focus-visible:outline-[#1A73E8] disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent"
                 >
                   Join
